@@ -26,7 +26,7 @@ local function ShowAlert(spellID)
     end
 end
 
-eventFrame:SetScript("OnEvent", function(self, event, unit, _, spellID)
+eventFrame:SetScript("OnEvent", function(_, event, unit, _, spellID)
     if event ~= "UNIT_SPELLCAST_FAILED" then
         CooldownAlert.RefreshBagCache()
         return

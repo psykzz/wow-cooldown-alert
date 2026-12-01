@@ -58,7 +58,6 @@ function CooldownAlert.GetItemCD(itemID)
     else
         return SanitizeCooldown(GetItemCooldown(itemID))
     end
-    return 0, 0, false
 end
 
 -- Cooldowns shorter than this (e.g. the global cooldown) aren't worth

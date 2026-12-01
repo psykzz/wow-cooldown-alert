@@ -80,7 +80,7 @@ class FontSettingsTests(unittest.TestCase):
         lua = self.load(True, 34)
         lua.execute("""
             assert(Settings.category == "Cooldown Alert")
-            assert(Settings.slider.min == 12 and Settings.slider.max == 48)
+            assert(Settings.slider.min == 6 and Settings.slider.max == 48)
             assert(Settings.slider.step == 1 and Settings.setting.get() == 34)
             assert(Settings.setting.default == 28)
             Settings.setting.set(40)

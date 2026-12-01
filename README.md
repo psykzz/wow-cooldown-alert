@@ -17,7 +17,7 @@ The addon is split into small, single-purpose modules, loaded in this order (see
 - `UI/` - the on-screen cooldown text/icon display.
 - `Core/Bootstrap.lua` / `Core/EventHandler.lua` - wires everything together; loaded last since it depends on Core and UI.
 
-Open **Options > AddOns > Cooldown Alert** to change the font size (12-48, default 28). Moving the slider saves and applies the size immediately and shows a four-second countdown preview at the alert position. No Save button is needed.
+Open **Options > AddOns > Cooldown Alert** to change the font size (6-48, default 28). Moving the slider saves and applies the size immediately and shows a four-second countdown preview at the alert position. No Save button is needed.
 
 ## Installation
 
