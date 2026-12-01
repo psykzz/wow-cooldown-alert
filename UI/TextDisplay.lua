@@ -63,7 +63,7 @@ function CooldownAlert.TextDisplay.Create()
             startTime, duration, isSecret = CooldownAlert.GetSpellCD(activeSpellID)
         end
 
-        local remaining = nil
+        local remaining
         if isSecret then
             -- Can't safely read a secret cooldown's remaining time (see
             -- AGENTS.md). Show a generic indicator and let the hold/fade
