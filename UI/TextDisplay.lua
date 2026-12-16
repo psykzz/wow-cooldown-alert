@@ -12,6 +12,10 @@ local timeSinceTrigger = 0
 local activeSpellID = nil
 local activeItemID = nil
 
+local function IsShown(key)
+    return CooldownAlertDB and CooldownAlertDB[key] ~= false
+end
+
 --- Formats `remainingSeconds` using the saved textFormat preset.
 local function FormatCountdown(remainingSeconds)
     local preset = (CooldownAlertDB and CooldownAlertDB.textFormat) or CooldownAlertDB_Defaults.textFormat
@@ -24,10 +28,13 @@ end
 local function UpdateElement(frame, textContent, alpha)
     frame.text:SetText(textContent)
     if alpha == nil then
-        frame.text:SetAlpha(1)
+        frame.text:SetAlpha((CooldownAlertDB and CooldownAlertDB.textOpacity) or 1)
+        frame.icon:SetAlpha((CooldownAlertDB and CooldownAlertDB.iconOpacity) or 1)
         frame:Hide()
     else
-        frame.text:SetAlpha(alpha)
+        local db = CooldownAlertDB or CooldownAlertDB_Defaults
+        frame.text:SetAlpha(alpha * db.textOpacity)
+        frame.icon:SetAlpha(alpha * db.iconOpacity)
     end
 end
 
@@ -36,9 +43,14 @@ function CooldownAlert.TextDisplay.Create()
     if display then return display end
 
     display = CreateFrame("Frame", "CooldownAlertFrame", UIParent)
-    display:SetSize(250, 50)
+    display:SetSize(64, 64)
     display:SetPoint("CENTER", 0, 0)
     display:Hide()
+
+    display.icon = display:CreateTexture(nil, "BACKGROUND")
+    display.icon:SetPoint("CENTER")
+    display.icon:SetSize(CooldownAlertDB_Defaults.iconSize, CooldownAlertDB_Defaults.iconSize)
+    display.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
 
     display.text = display:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     display.text:SetPoint("CENTER")
@@ -110,8 +122,9 @@ function CooldownAlert.TextDisplay.Show(spellID, itemID)
     activeItemID = itemID
     timeSinceTrigger = 0
     local frame = CooldownAlert.TextDisplay.Get()
-    frame:SetAlpha(1)
+    frame.icon:SetTexture(CooldownAlert.GetAlertIcon(spellID, itemID))
     frame:Show()
+    CooldownAlert.TextDisplay.ApplySettings()
 end
 
 -- Hide the display and clear its state.
@@ -124,7 +137,7 @@ function CooldownAlert.TextDisplay.Hide()
     timeSinceTrigger = 0
 end
 
--- Apply settings (position, font) to the display frame.
+-- Apply settings to the display frame.
 function CooldownAlert.TextDisplay.ApplySettings()
     if not display then return end
     local db = CooldownAlertDB
@@ -139,4 +152,10 @@ function CooldownAlert.TextDisplay.ApplySettings()
     display:ClearAllPoints()
     display:SetPoint("CENTER", UIParent, "CENTER", x, y)
     display.text:SetFont(face, size, flags)
+    display.text:SetTextColor(db.textColorR, db.textColorG, db.textColorB)
+    display.text:SetShown(IsShown("showText"))
+    display.icon:SetShown(IsShown("showIcon"))
+    display.icon:SetSize(db.iconSize, db.iconSize)
+    display.text:SetAlpha(db.textOpacity)
+    display.icon:SetAlpha(db.iconOpacity)
 end

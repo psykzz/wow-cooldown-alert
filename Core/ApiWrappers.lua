@@ -60,6 +60,30 @@ function CooldownAlert.GetItemCD(itemID)
     end
 end
 
+--- Returns the icon texture for an item or spell, preferring the item when
+--- one is available. Texture file IDs and paths are both accepted by WoW's
+--- Texture:SetTexture API.
+function CooldownAlert.GetAlertIcon(spellID, itemID)
+    if itemID then
+        if C_Item and C_Item.GetItemIconByID then
+            local icon = C_Item.GetItemIconByID(itemID)
+            if icon then return icon end
+        elseif GetItemIcon then
+            local icon = GetItemIcon(itemID)
+            if icon then return icon end
+        end
+    end
+
+    if spellID then
+        if C_Spell and C_Spell.GetSpellTexture then
+            local icon = C_Spell.GetSpellTexture(spellID)
+            if icon then return icon end
+        elseif GetSpellTexture then
+            return GetSpellTexture(spellID)
+        end
+    end
+end
+
 -- Cooldowns shorter than this (e.g. the global cooldown) aren't worth
 -- alerting on. Cooldowns already this close to expiring by the time we
 -- check aren't worth it either. Mirrors the pre-modularization thresholds.

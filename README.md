@@ -4,7 +4,9 @@ A World of Warcraft addon that shows remaining time on failed spell or item cast
 
 ## Features
 
-- Displays cooldown alerts for spells and items
+- Displays cooldown alerts for spells and items with an optional icon
+- Independently controls text visibility, font, color, and opacity
+- Controls icon visibility, size, and opacity
 - Compatible with multiple WoW versions (Classic, TBC, Wrath, Retail)
 - Listed under **User Interface** in the AddOns list with a pocket-watch icon
 
@@ -17,7 +19,9 @@ The addon is split into small, single-purpose modules, loaded in this order (see
 - `UI/` - the on-screen cooldown text/icon display.
 - `Core/Bootstrap.lua` / `Core/EventHandler.lua` - wires everything together; loaded last since it depends on Core and UI.
 
-Open **Options > AddOns > Cooldown Alert** to change the font size (6-48, default 28). Moving the slider saves and applies the size immediately and shows a four-second countdown preview at the alert position. No Save button is needed.
+Open **Options > AddOns > Cooldown Alert** to customize text visibility, font,
+font size, color, and opacity, plus icon visibility, size, and opacity. Changes save
+and apply immediately with a four-second preview at the alert position.
 
 ## Installation
 
